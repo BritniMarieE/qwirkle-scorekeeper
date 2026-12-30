@@ -1,17 +1,26 @@
-const CACHE_NAME = "qwirkle-scorekeeper-v1";
-const PRECACHE_URLS = [
-  "/",
-  "/stats",
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-];
+const CACHE_NAME = "qwirkle-scorekeeper-v2";
+
+function getBasePath() {
+  try {
+    return new URL(self.registration.scope).pathname.replace(/\/$/, "");
+  } catch {
+    return "";
+  }
+}
 
 self.addEventListener("install", (event) => {
+  const base = getBasePath();
+  const precache = [
+    `${base}/`,
+    `${base}/stats/`,
+    `${base}/manifest.webmanifest`,
+    `${base}/icons/icon-192.png`,
+    `${base}/icons/icon-512.png`,
+  ];
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+      .then((cache) => cache.addAll(precache).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -37,7 +46,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network first, fall back to cached page or /
+  const base = getBasePath();
+
+  // Navigation requests: network first, fall back to cached page or home
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -48,7 +59,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || caches.match("/");
+          return cached || caches.match(`${base}/`);
         })
     );
     return;

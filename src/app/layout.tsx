@@ -4,6 +4,8 @@ import "./globals.css";
 import { GameProvider } from "@/components/GameProvider";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
@@ -23,10 +25,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: `${basePath}/icon.svg`, type: "image/svg+xml" },
+      { url: `${basePath}/icons/icon-192.png`, sizes: "192x192", type: "image/png" },
     ],
-    apple: "/icons/apple-touch-icon.png",
+    apple: `${basePath}/icons/apple-touch-icon.png`,
   },
 };
 
