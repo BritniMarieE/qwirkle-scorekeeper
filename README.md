@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qwirkle Scorekeeper
 
-## Getting Started
+A mobile-first, dark matte-tile scorekeeper web app for Qwirkle game nights. Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS** — no backend required, all data persists locally in `localStorage` with versioned schema migration and JSON backup export/import.
 
-First, run the development server:
+## Features
+
+- **Matte Tile Aesthetic**: Low-glare charcoal theme (`#121214` – `#1A1A1E`) with subtle wooden tile texture, the 6 classic Qwirkle colors as accents, and crisp SVG shapes (circle, diamond, square, clover, 4-point star, 8-point starburst).
+- **Dynamic Ambient Glow**: The screen softly crossfades to the active player's color each turn while maintaining WCAG AA text contrast.
+- **Players & Turn Order**: Starts with Eddie, Olivia, Ella, and Britni; supports 2–6 players. Add/remove players on start or mid-game, drag handles to reorder (pointer & keyboard `↑`/`↓` accessible), customize each player's color & shape, or tap a player's card to jump turns. Reordering mid-game keeps the active turn with the same player.
+- **3-Zone Active Game Screen**:
+  1. Always-visible scoreboard with shape avatars, non-truncating names, crown for the last game's winner, star for the current leader, `ROUND` counter, and next-up indicator.
+  2. Scrollable turn log with inline editing (custom keypad modal — never triggers the native keyboard) and undo/delete per entry.
+  3. Oversized calculator keypad (`0–9`, `C`, `⌫`, `+ ADD SCORE`) with live pending preview and quick actions (`+12 QWIRKLE!`, `SWAP`, `+ LINE` multi-line summing, `UNDO`, `+6 END`).
+- **Stackable Qwirkle Celebrations**: Tap `+12 QWIRKLE!` to add 12 to pending points with Qwirkle-shape confetti, rainbow popup, glow pulse, and WebAudio fanfare — stack extra points or tap again for Double/Triple Qwirkle before submitting.
+- **Synthesized WebAudio Sounds**: Cheerful fanfare, add-score chime, swap, undo, and win fanfare via pure WebAudio synthesis (no audio files) with a remembered mute toggle.
+- **End Game & Podium**: Prompts who played the last tile (+6 bonus), shows a visual podium, game highlights, confetti shower, and one-tap **Rematch**.
+- **Stats & History (`/stats`)**: Per-player games played, wins, win streak, average score, best game, best single turn, and total Qwirkles. Also supports logging past results manually and deleting entries with undo.
+- **PWA & Offline-Ready**: Includes `manifest.webmanifest`, custom Qwirkle icons, and an offline-first service worker.
+- **Versioned Storage & Backup**: Schema-versioned `localStorage` persistence plus Export/Import JSON backup from Settings.
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To run checks and build for production:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-## Learn More
+## Deploying to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repository to GitHub as `qwirkle-scorekeeper`.
+2. Import the repository at [vercel.com/new](https://vercel.com/new).
+3. Vercel automatically detects Next.js and deploys with zero extra configuration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Keyboard Shortcuts (Desktop)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `0–9`: Enter digits
+- `Backspace`: Remove last digit / staged item
+- `C` / `Escape`: Clear pending points (or close open modal)
+- `Enter`: Submit pending score
+- `Q`: Stack `+12 QWIRKLE!`
+- `S`: Log `SWAP` turn (when nothing is pending)
+- `Ctrl/Cmd + Z`: Undo last pending action or submitted turn
